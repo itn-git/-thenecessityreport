@@ -39,3 +39,5 @@ footer.site{background:var(--ink);color:#d9d3ce;font-size:14px;padding:28px 0}
 footer.site a{color:#fff}
 footer.site .wrap{max-width:1000px}
 @media (max-width:600px){body{font-size:17px}h1{font-size:27px}.hero h1{font-size:32px}nav a{margin-left:10px;font-size:14px}}
+
+.byline{font-size:15px;color:var(--stone);margin:-8px 0 18px}
