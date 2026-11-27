@@ -26,6 +26,10 @@ RELATED = {
  'ex-wont-share-business-accounts': ['business-records-for-property-settlement','business-worth-nothing','is-my-ex-entitled-to-my-business'],
  'how-long-does-a-business-valuation-take': ['business-valuation-cost','business-records-for-property-settlement','do-i-need-a-business-valuation'],
  'is-my-ex-entitled-to-my-business': ['do-i-need-a-business-valuation','business-worth-nothing','agreed-business-value'],
+ 'business-held-in-a-family-trust': ['business-records-for-property-settlement','is-my-ex-entitled-to-my-business','business-worth-nothing'],
+ 'mediation-or-court-valuation': ['agreed-business-value','business-valuation-cost','can-our-accountant-value-the-business'],
+ 'business-making-a-loss': ['business-worth-nothing','what-is-business-goodwill','business-records-for-property-settlement'],
+ 'what-is-business-goodwill': ['sole-trader-business-valuation','business-worth-nothing','business-making-a-loss'],
 }
 
 def esc(s): return html.escape(s, quote=True)
@@ -55,7 +59,9 @@ for f in sorted(PUB.rglob('index.html')):
     desc_m = re.search(r'<meta name="description" content="(.*?)">', t)
     desc = html.unescape(desc_m.group(1)) if desc_m else ''
     title = html.unescape(re.search(r'<title>(.*?)</title>', t, re.S).group(1))
-    pages[slug] = dict(file=f, text=t, slug=slug, url=url, h1=h1, desc=desc, title=title,
+    dm = re.search(r'<!--date:(\d{4}-\d{2}-\d{2})-->', t)
+    pdate = dm.group(1) if dm else DATE
+    pages[slug] = dict(file=f, text=t, slug=slug, url=url, h1=h1, desc=desc, title=title, date=pdate,
                        is_q=bool(re.search(r'"@type": "FAQPage"', t)))
 
 for slug, p in pages.items():
@@ -105,11 +111,11 @@ for slug, p in pages.items():
     elif p['is_q']:
         graph = [{"@type": "Article", "@id": url + "#article", "headline": p['h1'], "description": p['desc'],
                   "author": PERSON_REF, "publisher": {"@id": ITN + "/#organization"}, "inLanguage": "en-AU",
-                  "datePublished": DATE, "dateModified": DATE, "image": IMG, "mainEntityOfPage": url,
+                  "datePublished": p['date'], "dateModified": p['date'], "image": IMG, "mainEntityOfPage": url,
                   "isPartOf": {"@id": SITE_ID}}]
     else:
         graph = [{"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": p['h1'], "description": p['desc'],
-                  "inLanguage": "en-AU", "dateModified": DATE, "isPartOf": {"@id": SITE_ID}}]
+                  "inLanguage": "en-AU", "dateModified": p['date'], "isPartOf": {"@id": SITE_ID}}]
         if slug == 'how-it-works':
             steps = []
             for m in re.finditer(r'<li><strong>(.*?)</strong>(.*?)</li>', t, re.S):
@@ -122,10 +128,12 @@ for slug, p in pages.items():
 
     if p['is_q']:
         # visible byline under the heading, credentials and review date at the foot
-        byline = '<!--seo:start--><p class="byline">By David Bay, forensic accountant and business valuer. Last reviewed 27 November 2026.</p><!--seo:end-->'
+        import datetime
+        _d = datetime.date.fromisoformat(p['date']); ds = '%d %s %d' % (_d.day, _d.strftime('%B'), _d.year)
+        byline = '<!--seo:start--><p class="byline">By David Bay, forensic accountant and business valuer. Last reviewed %s.</p><!--seo:end-->' % ds
         t = re.sub(r'(</h1>)', r'\1' + byline.replace('\\', '\\\\'), t, count=1)
         t = t.replace('Written by David Bay, forensic accountant and business valuer, Perth, working Australia-wide.',
-                      'Written by David Bay, forensic accountant and business valuer (MBA, MIPA), Perth, working Australia-wide. Last reviewed 27 November 2026.')
+                      'Written by David Bay, forensic accountant and business valuer (MBA, MIPA), Perth, working Australia-wide. Last reviewed %s.' % ds)
         rel = RELATED.get(slug, [])
         if rel:
             items = ''.join('<li><a href="/%s/">%s</a></li>' % (r, esc(pages[r]['h1'])) for r in rel)
@@ -145,7 +153,7 @@ if '.byline{' not in css:
 # sitemap
 urls = [p['url'] for s, p in sorted(pages.items())]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-sm += ['<url><loc>%s</loc><lastmod>%s</lastmod></url>' % (u, DATE) for u in urls]
+sm += ['<url><loc>%s</loc><lastmod>%s</lastmod></url>' % (p['url'], p['date']) for s_, p in sorted(pages.items())]
 sm.append('</urlset>')
 (PUB / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
 
