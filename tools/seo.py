@@ -30,6 +30,8 @@ RELATED = {
  'mediation-or-court-valuation': ['agreed-business-value','business-valuation-cost','can-our-accountant-value-the-business'],
  'business-making-a-loss': ['business-worth-nothing','what-is-business-goodwill','business-records-for-property-settlement'],
  'what-is-business-goodwill': ['sole-trader-business-valuation','business-worth-nothing','business-making-a-loss'],
+ 'director-loan-accounts': ['business-records-for-property-settlement', 'business-worth-nothing', 'business-making-a-loss'],
+ 'selling-business-during-separation': ['is-my-ex-entitled-to-my-business', 'do-i-need-a-business-valuation', 'mediation-or-court-valuation'],
 }
 
 def esc(s): return html.escape(s, quote=True)
