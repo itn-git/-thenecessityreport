@@ -32,6 +32,7 @@ RELATED = {
  'what-is-business-goodwill': ['sole-trader-business-valuation','business-worth-nothing','business-making-a-loss'],
  'director-loan-accounts': ['business-records-for-property-settlement', 'business-worth-nothing', 'business-making-a-loss'],
  'business-started-before-relationship': ['is-my-ex-entitled-to-my-business', 'business-records-for-property-settlement', 'do-i-need-a-business-valuation'],
+ 'company-shares-in-one-name': ['is-my-ex-entitled-to-my-business', 'director-loan-accounts', 'business-held-in-a-family-trust'],
  'selling-business-during-separation': ['is-my-ex-entitled-to-my-business', 'do-i-need-a-business-valuation', 'mediation-or-court-valuation'],
 }
 
