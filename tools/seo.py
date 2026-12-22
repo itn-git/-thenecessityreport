@@ -170,7 +170,7 @@ for s in ['', 'how-it-works', 'how-i-decide', 'about', 'for-lawyers-and-mediator
 L += ["", "## Common questions"]
 for s, p in sorted(pages.items()):
     if p['is_q']: L.append('- [%s](%s): %s' % (p['h1'], p['url'], p['desc']))
-L += ["", "## Optional", "- [Sample Report](%s/sample-report.pdf): an anonymised example of the written answer." % BASE,
+L += ["", "## Optional", "- [Sample Reports](%s/#samples): three made-up examples, one for each answer." % BASE,
       "- [Privacy](%s/privacy/)" % BASE, "- [Disclaimer](%s/disclaimer/)" % BASE]
 (PUB / 'llms.txt').write_text('\n'.join(L) + '\n', encoding='utf-8')
 print("done:", len(pages), "pages")

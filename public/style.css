@@ -41,3 +41,8 @@ footer.site .wrap{max-width:1000px}
 @media (max-width:600px){body{font-size:17px}h1{font-size:27px}.hero h1{font-size:32px}nav a{margin-left:10px;font-size:14px}}
 
 .byline{font-size:15px;color:var(--stone);margin:-8px 0 18px}
+
+.sample{position:relative;background:#fff;border:2px dashed #B00020;border-radius:8px;padding:20px 24px;margin:0 0 28px}
+.sample::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='260'%3E%3Ctext x='190' y='150' text-anchor='middle' transform='rotate(-28 190 130)' font-family='Arial' font-size='58' font-weight='700' letter-spacing='6' fill='%23B00020' fill-opacity='.13'%3ESAMPLE%3C/text%3E%3C/svg%3E");-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sample-note{background:#FBECEC;color:#7A0016;padding:10px 14px;border-radius:6px;margin:0 0 16px}
+.tag{font-family:Lato,Arial,sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#B00020;border:1px solid #B00020;border-radius:4px;padding:2px 6px;vertical-align:middle}
