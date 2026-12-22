@@ -16,7 +16,7 @@ IMG = BASE + "/share.png"
 TALLY = "https://tally.so/r/1AdrrQ"
 
 RELATED = {
- 'do-i-need-a-business-valuation': ['business-valuation-cost','agreed-business-value','sole-trader-business-valuation'],
+ 'do-i-need-a-business-valuation': ['how-is-a-business-valued-in-a-divorce','business-valuation-cost','agreed-business-value','sole-trader-business-valuation'],
  'business-valuation-cost': ['how-long-does-a-business-valuation-take','can-our-accountant-value-the-business','do-i-need-a-business-valuation'],
  'business-worth-nothing': ['ex-wont-share-business-accounts','business-records-for-property-settlement','do-i-need-a-business-valuation'],
  'can-our-accountant-value-the-business': ['agreed-business-value','business-valuation-cost','do-i-need-a-business-valuation'],
@@ -33,6 +33,7 @@ RELATED = {
  'director-loan-accounts': ['business-records-for-property-settlement', 'business-worth-nothing', 'business-making-a-loss'],
  'business-started-before-relationship': ['is-my-ex-entitled-to-my-business', 'business-records-for-property-settlement', 'do-i-need-a-business-valuation'],
  'company-shares-in-one-name': ['is-my-ex-entitled-to-my-business', 'director-loan-accounts', 'business-held-in-a-family-trust'],
+ 'how-is-a-business-valued-in-a-divorce': ['do-i-need-a-business-valuation', 'business-valuation-cost', 'what-is-business-goodwill'],
  'selling-business-during-separation': ['is-my-ex-entitled-to-my-business', 'do-i-need-a-business-valuation', 'mediation-or-court-valuation'],
 }
 
