@@ -138,7 +138,7 @@ for slug, p in pages.items():
         byline = '<!--seo:start--><p class="byline">By David Bay, forensic accountant and business valuer. Last reviewed %s.</p><!--seo:end-->' % ds
         t = re.sub(r'(</h1>)', r'\1' + byline.replace('\\', '\\\\'), t, count=1)
         t = t.replace('Written by David Bay, forensic accountant and business valuer, Perth, working Australia-wide.',
-                      'Written by David Bay, forensic accountant and business valuer (MBA, MIPA), Perth, working Australia-wide. Last reviewed %s.' % ds)
+                      'Written by David Bay, forensic accountant and business valuer (MBA, MIPA AFA), Perth, working Australia-wide. Last reviewed %s.' % ds)
         rel = RELATED.get(slug, [])
         if rel:
             items = ''.join('<li><a href="/%s/">%s</a></li>' % (r, esc(pages[r]['h1'])) for r in rel)
